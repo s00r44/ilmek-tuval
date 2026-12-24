@@ -1,6 +1,6 @@
 # İlmek · Türkçe AI-native tuval
 
-**[Canlı uygulama](https://s00r44.github.io/ilmek-tuval/)** · [Boş tuval](images/bos-tuval.png) · [Altı kutulu tuval](images/dolu-tuval.png)
+**[Canlı uygulama](https://s00r44.github.io/ilmek-tuval/)** · **[YouTube demosu (1 dk 27 sn)](https://youtu.be/G9Rwb5OghXA)** · [Boş tuval](images/bos-tuval.png) · [Altı kutulu tuval](images/dolu-tuval.png)
 
 Bir kullanıcı adı ve ilk girişte 4–8 rakamlı bir PIN belirle. Geri döndüğünde aynı tarayıcı, ad ve PIN ile tuvalini aç. Bir isteği yaz veya desteklenen tarayıcıda mikrofonu kullan. **Saklayayım mı?** sorusunda **Evet, sabitle** ile kaydet. **Hayır** önizlemeyi atar.
 
@@ -54,7 +54,7 @@ Node.js 22+ gerekir. Birim testleri bağımlılıksızdır. Playwright varsayıl
 | Altı kutulu sabit ekran, ikinci çalıştırmada birebir PNG karşılaştırması | Geçti |
 | Sahte servis yanıtlarıyla şehir bulunamadı, bozuk model yanıtı, HTTP 503 ve zaman aşımı | Geçti |
 
-Testler yerel sınıflandırıcıyı çalıştırır. Gerçek Gemini anahtarı kullanılmadı. Harici servislerin kullanılabilirliği tarayıcı ve ağ koşullarına bağlıdır.
+Testler yerel sınıflandırıcıyı çalıştırır. Gerçek Gemini anahtarı kullanılmadı. Yayın sonrası Opera özel penceresinde canlı siteye giriş, İstanbul için gerçek Open-Meteo verisi, sabitleme ve yenileme sonrası kalıcılık ayrıca doğrulandı. Harici servislerin kullanılabilirliği tarayıcı ve ağ koşullarına bağlıdır.
 
 YZM301 bireysel bonus projesi · Tuna Kara · Geliştirme ve testlerde OpenAI Codex desteği kullanıldı.
 
