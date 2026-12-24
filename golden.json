@@ -1,0 +1,120 @@
+[
+  {
+    "input": "Bugünkü işlerim: Sunum, Kitap oku",
+    "expected": {
+      "type": "todo",
+      "title": "Bugünün işleri",
+      "color": "white",
+      "tasks": [
+        {
+          "text": "Sunum",
+          "done": false
+        },
+        {
+          "text": "Kitap oku",
+          "done": false
+        }
+      ]
+    }
+  },
+  {
+    "input": "Not al: Yarın saat 9:30 toplantı",
+    "expected": {
+      "type": "note",
+      "title": "Hızlı not",
+      "color": "lemon",
+      "text": "Yarın saat 9:30 toplantı"
+    }
+  },
+  {
+    "input": "15 Ocak 2027 saat 09:00 final sınavıma geri sayım koy",
+    "expected": {
+      "type": "countdown",
+      "title": "Final sınavı",
+      "color": "blue",
+      "start": 1798111800000,
+      "target": 1799992800000,
+      "bar": false
+    }
+  },
+  {
+    "input": "Yarın saat 10:00 için geri sayım",
+    "expected": {
+      "type": "countdown",
+      "title": "Geri sayım",
+      "color": "blue",
+      "start": 1798111800000,
+      "target": 1798182000000,
+      "bar": false
+    }
+  },
+  {
+    "input": "Londra saati",
+    "expected": {
+      "type": "clock",
+      "title": "Londra",
+      "color": "mint"
+    }
+  },
+  {
+    "input": "İstanbul için hava durumunu ekle",
+    "expected": {
+      "type": "weather",
+      "title": "İstanbul",
+      "color": "sky"
+    }
+  },
+  {
+    "input": "20 dakikalık odak sayacı",
+    "expected": {
+      "type": "timer",
+      "title": "Odak süresi",
+      "color": "lilac",
+      "minutes": 20,
+      "left": 1200,
+      "end": 0
+    }
+  },
+  {
+    "input": "6 bardak su takibi",
+    "expected": {
+      "type": "water",
+      "title": "Su takibi",
+      "color": "peach",
+      "goal": 6,
+      "count": 0,
+      "day": "Thu Dec 24 2026"
+    }
+  },
+  {
+    "input": "Grafik: 3, 9, 5",
+    "expected": {
+      "type": "chart",
+      "title": "Grafik",
+      "color": "pink",
+      "values": [
+        3,
+        9,
+        5
+      ]
+    }
+  },
+  {
+    "input": "Alışveriş listesi: Ekmek ve süt",
+    "expected": {
+      "type": "todo",
+      "title": "Alışveriş",
+      "color": "white",
+      "tasks": [
+        {
+          "text": "Ekmek",
+          "done": false
+        },
+        {
+          "text": "süt",
+          "done": false
+        }
+      ]
+    }
+  }
+]

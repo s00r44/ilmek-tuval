@@ -1,0 +1,13 @@
+{
+  "name": "ilmek-tuval",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test tests/model.test.cjs",
+    "browser": "node tests/browser.cjs",
+    "snapshot": "node -e \"process.env.SNAPSHOT=1;require('./tests/browser.cjs')\" "
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

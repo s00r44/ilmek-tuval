@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf9f5"><meta name="description" content="Türkçe anlat, önizle, sabitle. Kişisel çalışma tuvalin İlmek.">
+<title>İlmek • Kişisel tuval</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script><script defer src="composer.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="mark.svg" alt="">ilmek</div>
+  <span class="divider"></span><span id="crumb">Kişisel tuval</span>
+  <nav hidden id="tools">
+    <button id="undo" data-icon="undo" title="Geri al"></button>
+    <button id="redo" data-icon="redo" title="Yinele"></button>
+    <span class="divider"></span>
+    <button id="settings" data-icon="gear" title="Model ve ayarlar"></button>
+    <button id="profile" title="Profil ve çıkış"></button>
+  </nav>
+  <button id="help" data-icon="help" title="Nasıl kullanılır?"></button>
+</header>
+<main>
+<section id="login">
+ <form id="gate">
+  <img src="paper.svg" class="paper" alt="">
+  <h1>Gününü <em>tasarla.</em></h1>
+  <p>İhtiyacını yaz, kutularını oluştur ve kendi<br> çalışma alanını kur.</p>
+  <label for="name">Kullanıcı adı</label>
+  <input id="name" required maxlength="28" autocomplete="username" placeholder="Kullanıcı adını yaz" pattern=".*\S.*">
+  <label for="pin">PIN <small>İlk girişte sen belirle</small></label>
+  <input id="pin" type="password" required autocomplete="off" inputmode="numeric" pattern="[0-9]{4,8}" placeholder="4–8 rakam" maxlength="8" title="4 ile 8 arasında rakam gir">
+  <button class="primary" id="enter">Tuvale gir <i data-icon="right"></i></button>
+  <div class="foot"><i data-icon="lock"></i> Verilerin bu tarayıcıda saklanır.</div>
+ </form>
+</section>
+<section id="studio" hidden>
+ <div id="empty">
+  <img src="paper.svg" class="paper" alt="">
+  <h1>Tuvalin <em>hazır.</em></h1><p>İlk kutunu oluşturmak için bir istek yaz.</p>
+  <div class="chips">
+   <button data-prompt="Bugünkü işlerim: Ders çalış, Sunumu hazırla, Yürüyüşe çık"><i data-icon="todo"></i>Yapılacaklar</button>
+   <button data-prompt="25 dakikalık odak sayacı"><i data-icon="timer"></i>Odak sayacı</button>
+   <button data-prompt="İstanbul hava durumu"><i data-icon="weather"></i>Hava durumu</button>
+  </div>
+ </div>
+ <div id="board"></div>
+ <div id="dock">
+  <div id="editing" hidden><span></span><button data-icon="x" title="Düzenlemeyi bırak"></button></div>
+  <form id="composer">
+   <i data-icon="spark"></i>
+   <input aria-label="İsteğin" id="request" maxlength="450" required autocomplete="off" placeholder="Tuvaline ne ekleyelim?">
+   <button type="button" id="mic" data-icon="mic" title="Sesle yaz"></button>
+   <button id="send" class="primary" title="Gönder" data-icon="up"></button>
+  </form>
+  <button id="mode"><span></span><b>Yerel model</b></button>
+ </div>
+</section>
+</main>
+<dialog id="modal"><button id="close" title="Kapat" data-icon="x"></button><section id="panel"></section></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
