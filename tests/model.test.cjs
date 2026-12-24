@@ -25,3 +25,12 @@ test('Append, rename and recolor',()=>{
   assert.equal(a.tasks[2].text,'ders');assert.equal(E.edit(a,'Başlık: Planım',now).title,'Planım');
   assert.equal(E.edit(a,'Mor yap',now).color,'lilac');
 });
+test('Turkish suffixes, content and intent precedence',()=>{
+  assert.equal(E.create('Londra saatini ekle',now).title,'Londra');
+  assert.equal(E.create('Ankaranın hava durumunu göster',now).title,'Ankara');
+  assert.equal(E.create('Bir not kutusu oluştur',now).text,'');
+  assert.equal(E.create('Ders çalışma saatlerim için grafik: 2, 4, 5',now).type,'chart');
+  const a=E.create('Bugün yapacaklarım ders çalış, test çöz',now);
+  assert.equal(a.tasks.length,2);
+  assert.equal(E.edit(a,'Yapılacaklar listesine spor ekle',now).tasks[2].text,'spor');
+});

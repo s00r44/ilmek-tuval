@@ -51,13 +51,14 @@ async function intent(s){
   if(!s.trim())return;
   const t=Engine.norm(s.trim());
   let id=editing;
-  const changing=/ilerleme|cubug|rengi|basli[gk]|buyut|kucult|tasi|degistir|\bsil$|kaldir$|listeye|notuma|yapilacaklara/.test(t.split(':')[0]);
+  const changing=/ilerleme|cubug|rengi|basli[gk]|buyut|kucult|tasi|degistir|\bsil$|kaldir$|liste(ye|me|sine)|notuma|yapilacaklara/.test(t.split(':')[0]);
   if(!id&&changing){
     let kind;
     try{kind=Engine.identify(s)}catch{}
     if(t.includes('ilerleme'))kind='countdown';
-    if(/listeye|yapilacaklara/.test(t))kind='todo';
-    const matches=cards.filter(c=>t.includes(Engine.norm(c.data.title))||kind===c.data.type);
+    if(/liste(ye|me|sine)|yapilacaklara/.test(t))kind='todo';
+    const named=cards.filter(c=>t.includes(Engine.norm(c.data.title)));
+    const matches=named.length?named:cards.filter(c=>kind===c.data.type);
     if(matches.length===1)id=matches[0].id;
     else if(matches.length>1)throw Error('Birden fazla kutu eşleşti. İstediğin kutunun kalemine dokun.');
     else if(!kind&&cards.length===1)id=cards[0].id;

@@ -49,7 +49,7 @@ Node.js 22+ gerekir. Birim testleri bağımlılıksızdır. Playwright varsayıl
 | 24 Aralık 2026 – yerel doğrulama | Sonuç |
 | --- | --- |
 | golden.json, sabit saat, tür ve tüm JSON alanları | 10/10 geçti |
-| Hatalı şema, tarih, sınırlar ve düzenleme | 5/5 geçti |
+| Hatalı şema, tarih, sınırlar, düzenleme ve Türkçe ekler | 6/6 geçti |
 | Playwright ile oturum, ret, altı kutu, taşıma, boyutlandırma, silme, geri alma, yenileme, mobil genişlik | Geçti |
 | Altı kutulu sabit ekran, ikinci çalıştırmada birebir PNG karşılaştırması | Geçti |
 | Sahte servis yanıtlarıyla şehir bulunamadı, bozuk model yanıtı, HTTP 503 ve zaman aşımı | Geçti |

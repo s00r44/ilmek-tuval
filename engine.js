@@ -40,10 +40,13 @@ const Engine = (() => {
   }
   for(const sample of training)sample.v=vector(sample.x);
   function identify(s){
-    const head=s.replace(/(\d):(\d)/g,'$1.$2').split(':')[0];
-    if(/geri say|kac gun kal/.test(norm(head)))return 'countdown';
-    if(/\bhava\b|\byagmur|\bkac derece/.test(norm(head)))return 'weather';
-    if(/\bsu (ic|taki)|bardak su/.test(norm(head)))return 'water';
+    const head=s.replace(/(\d):(\d)/g,'$1.$2').split(':')[0],h=clean(head);
+    if(/^(?:bana |bir |yapiskan |hizli )*not(?:larim|lar)?\b/.test(h))return 'note';
+    if(/geri say|kac gun kal/.test(h))return 'countdown';
+    if(/\bgrafi[kğg]/.test(h))return 'chart';
+    if(/\bhava\b|\byagmur|\bkac derece/.test(h))return 'weather';
+    if(/\bsu (ic|taki)|bardak su/.test(h))return 'water';
+    if(/\bsaatin[iie]?\b/.test(h))return 'clock';
     const q=vector(feats(head));
     let best=0,type;
     for(const row of training){
@@ -57,7 +60,7 @@ const Engine = (() => {
   const zones={istanbul:'Europe/Istanbul',ankara:'Europe/Istanbul',izmir:'Europe/Istanbul',samsun:'Europe/Istanbul',londra:'Europe/London',london:'Europe/London',paris:'Europe/Paris',berlin:'Europe/Berlin',tokyo:'Asia/Tokyo','new york':'America/New_York',dubai:'Asia/Dubai',sidney:'Australia/Sydney',seul:'Asia/Seoul',pekin:'Asia/Shanghai',roma:'Europe/Rome'};
   const titleCase=s=>s.split(' ').map(w=>w.charAt(0).toLocaleUpperCase('tr')+w.slice(1)).join(' ');
   function city(s,type){
-    const c=clean(s), z=Object.keys(zones).find(k=>(' '+c+' ').includes(' '+k+' '));
+    const c=clean(s), z=Object.keys(zones).find(k=>new RegExp('(?:^| )'+k+'(?:(?:n?in|n?un|da|de))?(?: |$)').test(c));
     if(z)return ({istanbul:'İstanbul',izmir:'İzmir'})[z]||titleCase(z);
     if(type==='clock')return 'Yerel saat';
     const words=s.replace(/['’]\p{L}+/gu,'').split(/[^\p{L}]+/u).filter(w=>w&&!/^(icin|bir|bana|goster\w*|bugun\w*|simdi|anlik|hava\w*|durum\w*|derece\w*|yag\w*|sicak\w*|tahmin\w*|nasil|mi|kac|ekle|koy|kutusu|olustur|weather|suan|su|anda|lutfen|nedir|yap)$/.test(norm(w)));
@@ -89,11 +92,12 @@ const Engine = (() => {
   function create(s,now=Date.now(),type=identify(s)){
     const t=norm(s), body=afterColon(s);
     const o={type,title:names[type],color:palette[Object.keys(names).indexOf(type)]};
-    if(type==='note')o.text=body||s.replace(/^(?:bir |hızlı |yapışkan )?not(?: al| et| yaz)?\s*/iu,'').trim();
+    if(type==='note')o.text=body||s.replace(/^(?:bana |bir |hızlı |yapışkan )*not(?:larım|lar)?(?: kutusu)?(?: al| et| yaz| oluştur| ekle| aç| koy)?\s*/iu,'').trim();
     if(type==='todo'){
       if(t.includes('alisveris'))o.title='Alışveriş';
       else if(t.includes('bugun'))o.title='Bugünün işleri';
-      o.tasks=items(body).map(text=>({text,done:false}));
+      const tail=s.match(/(?:yapacaklarım|yapılacaklarım|işlerim|görevlerim|alışveriş listesi)\s+(.+[,;].+)$/iu)?.[1];
+      o.tasks=items(body||tail||'').map(text=>({text,done:false}));
     }
     if(type==='clock'||type==='weather')o.title=city(s,type);
     if(type==='timer'){o.minutes=+(t.match(/(\d+)\s*(?:dk|dakika)/)?.[1]||25);o.left=o.minutes*60;o.end=0}
@@ -138,7 +142,7 @@ const Engine = (() => {
       if(/ilerleme|cubuk|yuzde/.test(t))o.bar=!/kaldir|sil|gizle/.test(t);
       const date=target(s,now);if(date){o.target=date;o.start=now}
     }else if(o.type==='todo'&&(/ekle|ilave/.test(t)||body)){
-      const value=body||s.replace(/^(?:listeye|görevlere|yapılacaklara)\s+/iu,'').replace(/\s*(?:ekle|ilave et)$/iu,'');
+      const value=body||s.replace(/^(?:(?:alışveriş|yapılacaklar|görev) )?(?:listeye|listeme|listesine|görevlere|yapılacaklara)\s+/iu,'').replace(/\s*(?:ekle|ilave et)$/iu,'');
       o.tasks.push(...items(value).map(text=>({text,done:false})));
     }else if(o.type==='note'&&(body||ix<0))o.text=body||s;
     else if(o.type==='chart'&&/\d/.test(t))o.values=create(s,now,'chart').values;
